@@ -1,5 +1,15 @@
 
 "use strict";
+ 
+// Privacy-friendly pageview analytics (shared by all portfolio pages).
+if (location.hostname === "chris-airobot.github.io") {
+  const analyticsScript = document.createElement("script");
+  analyticsScript.async = true;
+  analyticsScript.setAttribute("data-goatcounter", "https://chris-airobot.goatcounter.com/count");
+  analyticsScript.src = "https://gc.zgo.at/count.js";
+  document.head.appendChild(analyticsScript);
+}
+
 const PATHS=[["Home","index.html"],["Research","projects.html"],["Publications","publications.html"],["About","about.html"],["CV","cv.html"]];
 const page=document.body.dataset.page||"Home";
 const arxiv=id=>"https://arxiv.org/abs/"+id;

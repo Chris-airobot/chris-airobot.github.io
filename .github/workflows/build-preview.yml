@@ -70,6 +70,23 @@ jobs:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --baseurl "" --destination _site_release --trace
 
+      - name: Add GoatCounter analytics to published pages
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("_site_release")
+          script = '<script data-goatcounter="https://chris-airobot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+          count = 0
+          for page in root.rglob("*.html"):
+              html = page.read_text(encoding="utf-8")
+              if "</head>" in html and "chris-airobot.goatcounter.com/count" not in html:
+                  page.write_text(html.replace("</head>", script + "\n</head>", 1), encoding="utf-8")
+                  count += 1
+          assert "chris-airobot.goatcounter.com/count" in (root / "index.html").read_text(encoding="utf-8")
+          print(f"Added analytics to {count} generated pages")
+          PY
+
       - name: Add build revision to Projects navigation links
         run: |
           set -euo pipefail

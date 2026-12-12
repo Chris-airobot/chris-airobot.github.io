@@ -25,8 +25,8 @@ External GitHub links are siblings of the card's main link, not nested anchors.
             alt="{{ project.title | escape }} project preview"
             loading="lazy">
         {% else %}
-          <span class="portfolio-project-placeholder-label">ROBOTICS RESEARCH</span>
-          <span class="portfolio-project-placeholder-mark">PROJECT</span>
+          <span class="portfolio-project-placeholder-label">{{ project.placeholder_label | default: "ROBOTICS RESEARCH" | escape }}</span>
+          <span class="portfolio-project-placeholder-mark">{{ project.placeholder_mark | default: "PROJECT" | escape }}</span>
         {% endif %}
       </div>
       <div class="portfolio-project-copy">

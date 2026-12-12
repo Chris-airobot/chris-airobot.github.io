@@ -2,6 +2,8 @@
 layout: page
 title: AGIBOT — Humanoid Whole-Body Control
 description: Reinforcement learning and sim-to-real deployment on A3 Ultra, with successful sitting and standing on physical hardware.
+placeholder_label: HUMANOID WHOLE-BODY CONTROL
+placeholder_mark: AGIBOT A3 Ultra
 importance: 0
 category: industry
 permalink: /projects/agibot-whole-body-control/

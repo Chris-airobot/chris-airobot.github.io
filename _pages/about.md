@@ -3,9 +3,9 @@ layout: about
 title: Home
 permalink: /
 subtitle: >-
-  PhD Candidate in Robotics & AI · Deakin University<br>
-  Reinforcement Learning & Whole-Body Control Intern · AGIBOT<br>
-  Former Robotics Research Intern · Samsung Research
+  PhD Candidate in Robotics & AI · <strong>Deakin University</strong><br>
+  Reinforcement Learning & Whole-Body Control Intern · <strong>AGIBOT</strong><br>
+  Former Robotics Research Intern · <strong>Samsung Research</strong>
 
 profile:
   align: right

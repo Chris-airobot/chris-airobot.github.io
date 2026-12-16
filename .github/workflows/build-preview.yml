@@ -215,6 +215,67 @@ jobs:
           print(f"Created {redirects} old preview page redirects; new academic homepage is at /")
           PY
 
+      - name: Generate portfolio share preview and homepage Open Graph metadata
+        run: |
+          set -euo pipefail
+          root="_site_release"
+          cover="$root/assets/images/portfolio-share-v1.png"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$root" > /tmp/portfolio-preview-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:8765/projects/ > /dev/null; then break; fi
+            sleep 1
+          done
+          # Capture the real Projects page, rather than the homepage portrait.
+          if command -v google-chrome >/dev/null && timeout 40s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3500 --user-data-dir=/tmp/portfolio-share-chrome --screenshot="$(realpath "$root")/assets/images/portfolio-share-v1.png" http://127.0.0.1:8765/projects/ && test -s "$cover"; then
+            echo "Captured real Projects page"
+          else
+            echo "::warning::Browser capture failed; using existing robotics project image"
+            convert "$root/assets/images/execution-poster.jpg" -resize '1200x630^' -gravity center -extent 1200x630 "$cover"
+          fi
+          identify "$cover"
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+          page = Path("_site_release/index.html")
+          html = page.read_text(encoding="utf-8")
+          # Replace any existing social metadata without modifying the visible page.
+          html = re.sub(r"""<meta\b(?=[^>]*(?:property|name)\s*=\s*["'](?:og:|twitter:))[^>]*>""", "", html, flags=re.I)
+          tags = '''
+          <meta property="og:type" content="website">
+          <meta property="og:title" content="Chris Liu | Robotics Research Portfolio">
+          <meta property="og:description" content="Explore my robotics research, publications and real-world projects in humanoid whole-body control, robot learning, reinforcement learning and robotic manipulation.">
+          <meta property="og:url" content="https://chris-airobot.github.io/">
+          <meta property="og:image" content="https://chris-airobot.github.io/assets/images/portfolio-share-v1.png">
+          <meta property="og:image:type" content="image/png">
+          <meta property="og:image:width" content="1200">
+          <meta property="og:image:height" content="630">
+          <meta property="og:image:alt" content="Robotics research portfolio and projects">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="Chris Liu | Robotics Research Portfolio">
+          <meta name="twitter:description" content="Robotics research, publications and real-world projects.">
+          <meta name="twitter:image" content="https://chris-airobot.github.io/assets/images/portfolio-share-v1.png">
+          '''
+          assert "</head>" in html
+          html = html.replace("</head>", tags + "\n</head>", 1)
+          page.write_text(html, encoding="utf-8")
+          class Meta(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.images = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "meta" and a.get("property") == "og:image":
+                      self.images.append(a.get("content"))
+          parser = Meta()
+          parser.feed(html)
+          assert parser.images == ["https://chris-airobot.github.io/assets/images/portfolio-share-v1.png"], parser.images
+          assert Path("_site_release/assets/images/portfolio-share-v1.png").stat().st_size > 0
+          print("Verified generated homepage has exactly one Open Graph preview image")
+          PY
+
       - name: Upload build artifact for debugging
         uses: actions/upload-artifact@v4
         with:

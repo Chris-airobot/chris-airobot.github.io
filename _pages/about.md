@@ -28,7 +28,8 @@ I am **Tianyuan (Chris) Liu**, a robotics PhD candidate at Deakin University and
 
 <div style="clear: both; padding-top: 1rem;">
   <h2>Selected Projects</h2>
-  {% include portfolio_project_list.liquid %}
+  {% include portfolio_project_list.liquid featured=true %}
+  <p style="margin-top: 1.25rem;"><a href="{{ '/projects/' | relative_url }}"><strong>View All Projects →</strong></a></p>
 </div>
 
 <p style="margin-top: 1.25rem;"><a href="{{ '/experience/' | relative_url }}">Experience</a> · <a href="{{ '/publications/' | relative_url }}">Publications</a> · <a href="{{ '/cv/' | relative_url }}">CV</a></p>

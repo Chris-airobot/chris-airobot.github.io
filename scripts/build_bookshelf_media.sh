@@ -21,8 +21,10 @@ for segment in "${parts[@]}"; do
 done
 ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$TMP/list.txt" \
    -c copy -movflags +faststart "$OUT/assets/videos/bookshelf.mp4"
-ffmpeg -hide_banner -loglevel error -y -ss 68.8 -i "$SRC" -t 7 \
-   -vf 'scale=960:540,fps=24' -an -c:v libx264 -preset veryfast -crf 25 \
+# Skip the 14-frame black title card that opens the real-robot segment.
+ffmpeg -hide_banner -loglevel error -y -ss 68.8 -i "$SRC" \
+   -vf 'scale=960:540,fps=24,trim=start_frame=14,setpts=PTS-STARTPTS' -frames:v 154 \
+   -an -c:v libx264 -preset veryfast -crf 25 \
    -pix_fmt yuv420p -movflags +faststart "$OUT/assets/videos/bookshelf-preview.mp4"
 ffmpeg -hide_banner -loglevel error -y -ss 3 -i "$OUT/assets/videos/bookshelf-preview.mp4" \
    -frames:v 1 -q:v 3 "$OUT/assets/images/bookshelf-poster.jpg"

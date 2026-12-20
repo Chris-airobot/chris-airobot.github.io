@@ -1,5 +1,8 @@
 <div class="projects portfolio-projects">
 {% assign sorted_projects = site.projects | sort: "importance" %}
+{% if include.featured %}
+  {% assign sorted_projects = sorted_projects | slice: 0, 3 %}
+{% endif %}
 {% for project in sorted_projects %}
   {% include projects_horizontal.liquid %}
 {% endfor %}
@@ -123,35 +126,55 @@
 <script>
   (function () {
     function setupProjectVideoPreviews() {
-      const videos = document.querySelectorAll("video.project-card-video");
+      const videos = Array.from(document.querySelectorAll("video.project-card-video[data-preview-src]"));
       if (!videos.length) return;
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function load(video) {
+        if (!video.getAttribute("src")) {
+          video.muted = true;
+          video.defaultMuted = true;
+          video.src = video.dataset.previewSrc;
+        }
+      }
+      function start(video) {
+        load(video);
+        video.play().catch(() => {});
+      }
       if (reduceMotion) {
+        // Keep posters still for visitors who prefer reduced motion.
         videos.forEach((video) => {
-          video.pause();
-          video.removeAttribute("autoplay");
+          if (!video.poster) {
+            load(video);
+            video.preload = "metadata";
+          }
         });
         return;
       }
       if (!("IntersectionObserver" in window)) {
-        videos.forEach((video) => video.play().catch(() => {}));
+        videos.forEach((video) => {
+          if (!video.poster) start(video);
+        });
         return;
       }
-      const observer = new IntersectionObserver(
-        (entries) => entries.forEach((entry) => {
-          const video = entry.target;
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        }),
-        { threshold: 0.15 }
-      );
+      const visible = new Set();
+      function synchronize() {
+        videos.forEach((video) => {
+          if (visible.has(video) && !document.hidden) start(video);
+          else video.pause();
+        });
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.15) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        synchronize();
+      }, { threshold: 0.15 });
       videos.forEach((video) => observer.observe(video));
+      document.addEventListener("visibilitychange", synchronize);
     }
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", setupProjectVideoPreviews);
+      document.addEventListener("DOMContentLoaded", setupProjectVideoPreviews, { once: true });
     } else {
       setupProjectVideoPreviews();
     }

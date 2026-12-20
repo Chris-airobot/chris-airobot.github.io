@@ -22,6 +22,7 @@ nav_order: 3
       </div>
       <nav class="exp-shortcuts" aria-label="Jump to an experience">
         <p>EXPLORE</p>
+        <a href="#experience-agibot">2026 &mdash; AGIBOT <span>↗</span></a>
         <a href="#experience-samsung">2026 &mdash; Samsung Research China <span>↗</span></a>
         <a href="#experience-zoellent">2026 &mdash; Zoellent Technology <span>↗</span></a>
         <a href="#experience-rvss">2025 &mdash; RVSS <span>↗</span></a>
@@ -35,6 +36,29 @@ nav_order: 3
   </div>
 
   <div class="exp-timeline" aria-label="Career and education timeline">
+    <section class="exp-entry" id="experience-agibot" data-exp-year="2026">
+      <div class="exp-year" aria-hidden="true"><strong>2026</strong><span class="exp-node exp-industry"></span></div>
+      <article class="exp-card exp-kind-industry">
+        <div class="exp-mark">AG</div>
+        <div class="exp-copy">
+          <div class="exp-heading"><h3>AGIBOT</h3><span class="exp-type">Industry Research</span></div>
+          <p class="exp-role">Reinforcement Learning &amp; Whole-Body Control Intern</p>
+          <p class="exp-dates"><time datetime="2026-11">Nov 2026</time> – Present · Shanghai, China</p>
+          <ul>
+            <li>Develop learning-based whole-body control for contact-rich humanoid interaction on A3 Ultra.</li>
+            <li>Train and evaluate policies using reinforcement learning, motion tracking and simulation-to-real techniques.</li>
+            <li>Established an end-to-end training and deployment pipeline with successful sitting and standing on physical hardware; currently improving motion quality and robustness.</li>
+          </ul>
+          <div class="exp-tags"><span>A3 Ultra</span><span>Whole-Body Control</span><span>Reinforcement Learning</span><span>Sim-to-Real</span></div>
+          <a class="exp-project-link" href="{{ '/projects/agibot-whole-body-control/' | relative_url }}">Explore humanoid control project <span aria-hidden="true">↗</span></a>
+        </div>
+        {% assign agibot_video = site.static_files | where: "path", "/assets/videos/a3-ultra-full-rear-web-blurred.mp4" | first %}
+        {% if agibot_video %}
+        <a class="exp-media-link" href="{{ '/projects/agibot-whole-body-control/' | relative_url }}" tabindex="-1" aria-hidden="true"><video class="exp-media" autoplay muted loop playsinline preload="metadata" aria-label="A3 Ultra sitting and standing demonstration"><source src="{{ agibot_video.path | relative_url }}" type="video/mp4"></video></a>
+        {% endif %}
+      </article>
+    </section>
+
     <section class="exp-entry" id="experience-samsung" data-exp-year="2026">
       <div class="exp-year" aria-hidden="true"><strong>2026</strong><span class="exp-node exp-industry"></span></div>
       <article class="exp-card exp-kind-industry">

@@ -22,7 +22,9 @@ latest_posts:
   enabled: false
 ---
 
-I am **Tianyuan (Chris) Liu**, a robotics PhD candidate at Deakin University and a reinforcement learning intern at AGIBOT. Previously, I was a robotics research intern at Samsung Research. I work on humanoid whole-body control, robot learning and sim-to-real deployment.
+I am **Tianyuan (Chris) Liu**, a robotics PhD candidate at Deakin University and a Reinforcement Learning & Whole-Body Control Intern at AGIBOT, previously at Samsung Research. I develop learning-based control for humanoid robots, combining reinforcement learning, contact-rich interaction and sim-to-real deployment. My PhD research focuses on reliable robotic manipulation.
+
+**Humanoid Robotics · Reinforcement Learning · Whole-Body Control · Robotic Manipulation · Sim-to-Real**
 
 <div style="clear: both; padding-top: 1rem;">
   <h2>Selected Projects</h2>

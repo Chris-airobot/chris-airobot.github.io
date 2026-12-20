@@ -11,7 +11,7 @@ permalink: /projects/humanoid-integration/
 ---
 
 <div id="g1-case-study">
-  <p class="g1-kicker">SAMSUNG RESEARCH CHINA · ROBOTICS RESEARCH INTERN · AUG–NOV 2026</p>
+  <p class="g1-kicker">SAMSUNG RESEARCH CHINA · WHOLE-BODY CONTROL AND REINFORCEMENT LEARNING INTERN · AUG–NOV 2026</p>
 
   <p class="g1-lead">Integrating learned whole-body control with perception, localization and real-world robot interfaces for a <strong>Unitree G1 humanoid box-handling system</strong>.</p>
 

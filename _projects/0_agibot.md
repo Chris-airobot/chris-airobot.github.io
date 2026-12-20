@@ -4,6 +4,7 @@ title: AGIBOT — Humanoid Whole-Body Control
 description: Learning-based whole-body control and sim-to-real deployment on A3 Ultra, with successful sitting and standing on physical hardware.
 placeholder_label: HUMANOID WHOLE-BODY CONTROL
 placeholder_mark: AGIBOT A3 Ultra
+img: assets/images/agibot-poster.jpg
 preview_video: /assets/videos/a3-ultra-full-rear-web-blurred.mp4
 preview_video_fit: contain
 importance: 0
@@ -20,7 +21,7 @@ Develop learning-based whole-body control for humanoid robots interacting with e
 {% assign agibot_video = site.static_files | where: "path", page.preview_video | first %}
 {% if agibot_video %}
 <div style="margin: 1.5rem 0;">
-  <video controls muted loop playsinline preload="metadata" style="display:block;width:100%;border-radius:8px;" aria-label="A3 Ultra real-robot demonstration">
+  <video controls muted loop playsinline preload="metadata" poster="{{ page.img | relative_url }}" style="display:block;width:100%;border-radius:8px;" aria-label="A3 Ultra real-robot demonstration">
     <source src="{{ agibot_video.path | relative_url }}" type="video/mp4">
   </video>
   <p class="caption">A3 Ultra real-robot demonstration.</p>

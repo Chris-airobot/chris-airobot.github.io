@@ -5,7 +5,7 @@ permalink: /
 subtitle: >-
   PhD Candidate in Robotics & AI · <strong>Deakin University</strong><br>
   Reinforcement Learning & Whole-Body Control Intern · <strong>AGIBOT</strong><br>
-  Former Robotics Research Intern · <strong>Samsung Research</strong>
+  Former Whole-Body Control and Reinforcement Learning Intern · <strong>Samsung Research</strong>
 
 profile:
   align: right
@@ -43,6 +43,6 @@ I hold a **Master of Information Technology (AI)** and a **Bachelor of Science (
 
 My PhD research has primarily focused on **robotic manipulation**, especially grasp-conditioned placement, execution-aware planning, and contact-rich insertion. I develop and evaluate learning-based approaches on physical robot manipulators, including Franka Panda and xArm7.
 
-My current research focuses on **humanoid whole-body control**, with an emphasis on reinforcement learning and real-world robot deployment. Previously, as a **Robotics Research Intern at Samsung Research**, I worked on **real-world policy deployment and system integration for Unitree G1 humanoid manipulation**, including 6D object pose tracking, perception and localization pipelines, and multi-sensor calibration.
+My current research focuses on **humanoid whole-body control**, with an emphasis on reinforcement learning and real-world robot deployment. Previously, as a **Whole-Body Control and Reinforcement Learning Intern at Samsung Research**, I worked on **real-world policy deployment and system integration for Unitree G1 humanoid manipulation**, including 6D object pose tracking, perception and localization pipelines, and multi-sensor calibration.
 
 </details>

@@ -54,7 +54,7 @@ nav_order: 3
         </div>
         {% assign agibot_video = site.static_files | where: "path", "/assets/videos/a3-ultra-full-rear-web-blurred.mp4" | first %}
         {% if agibot_video %}
-        <a class="exp-media-link" href="{{ '/projects/agibot-whole-body-control/' | relative_url }}" tabindex="-1" aria-hidden="true"><video class="exp-media" autoplay muted loop playsinline preload="metadata" aria-label="A3 Ultra sitting and standing demonstration"><source src="{{ agibot_video.path | relative_url }}" type="video/mp4"></video></a>
+        <a class="exp-media-link" href="{{ '/projects/agibot-whole-body-control/' | relative_url }}" tabindex="-1" aria-hidden="true"><video class="exp-media" autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/images/agibot-poster.jpg' | relative_url }}" aria-label="A3 Ultra sitting and standing demonstration"><source src="{{ agibot_video.path | relative_url }}" type="video/mp4"></video></a>
         {% endif %}
       </article>
     </section>
@@ -65,7 +65,7 @@ nav_order: 3
         <div class="exp-mark">SR</div>
         <div class="exp-copy">
           <div class="exp-heading"><h3>Samsung Research China</h3><span class="exp-type">Industry Research</span></div>
-          <p class="exp-role">Robotics / Embodied AI Research Intern</p>
+          <p class="exp-role">Whole-Body Control and Reinforcement Learning Intern</p>
           <p class="exp-dates"><time datetime="2026-08">Aug 2026</time> – <time datetime="2026-11">Nov 2026</time></p>
           <ul>
             <li>Contributed to real-robot deployment and integration of a Unitree G1 box-handling system.</li>

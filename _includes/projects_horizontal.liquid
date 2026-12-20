@@ -5,7 +5,12 @@ External GitHub links are siblings of the card's main link, not nested anchors.
 {% endcomment %}
 {% assign card_video = nil %}
 {% if project.preview_video %}
-  {% assign card_video = site.static_files | where: "path", project.preview_video | first %}
+  {% assign video_path = project.preview_video %}
+  {% assign video_path_first_char = video_path | slice: 0, 1 %}
+  {% unless video_path_first_char == '/' %}
+    {% assign video_path = video_path | prepend: '/' %}
+  {% endunless %}
+  {% assign card_video = site.static_files | where: "path", video_path | first %}
 {% endif %}
 <div class="portfolio-project-entry">
   <div class="card hoverable portfolio-project-card">
@@ -15,13 +20,13 @@ External GitHub links are siblings of the card's main link, not nested anchors.
           <img class="portfolio-project-visual"
             src="{{ project.preview_animation | relative_url }}?v=portfolio3"
             alt="{{ project.title | escape }} animated preview"
-            loading="eager" decoding="async">
+            loading="lazy" decoding="async">
         {% elsif card_video %}
           <video class="portfolio-project-visual project-card-video{% if project.preview_video_fit == 'contain' %} portfolio-project-contain{% endif %}"
-            autoplay muted loop playsinline preload="metadata"
+            muted loop playsinline preload="none"
+            data-preview-src="{{ card_video.path | relative_url }}"
             {% if project.img %}poster="{{ project.img | relative_url }}"{% endif %}
             aria-label="{{ project.title | escape }} video preview">
-            <source src="{{ project.preview_video | relative_url }}" type="video/mp4">
           </video>
         {% elsif project.img %}
           <img class="portfolio-project-visual"

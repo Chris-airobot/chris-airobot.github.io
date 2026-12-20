@@ -24,7 +24,7 @@ External GitHub links are siblings of the card's main link, not nested anchors.
         {% elsif card_video %}
           <video class="portfolio-project-visual project-card-video{% if project.preview_video_fit == 'contain' %} portfolio-project-contain{% endif %}"
             muted loop playsinline preload="none"
-            data-preview-src="{{ card_video.path | relative_url }}"
+            data-preview-src="{{ card_video.path | relative_url }}{% if project.preview_video_version %}?v={{ project.preview_video_version | uri_escape }}{% endif %}"
             {% if project.img %}poster="{{ project.img | relative_url }}"{% endif %}
             aria-label="{{ project.title | escape }} video preview">
           </video>

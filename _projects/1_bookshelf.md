@@ -4,6 +4,7 @@ title: Book Insertion with Residual Reinforcement Learning
 description: Hybrid task-space control and residual PPO for contact-rich, real-world book insertion on xArm7.
 img: assets/images/bookshelf-poster.jpg
 preview_video: assets/videos/bookshelf-preview.mp4
+preview_video_version: trimmed-20261220
 importance: 2
 category: research
 permalink: /projects/bookshelf-insertion/

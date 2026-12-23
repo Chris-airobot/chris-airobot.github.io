@@ -1,0 +1,61 @@
+name: Deploy Portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-portfolio
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage static site and preserve preview addresses
+        run: |
+          mkdir _site
+          cp -a .nojekyll *.html assets cv experience projects publications research _site/
+          python3 - <<'PY'
+          from html import escape
+          from pathlib import Path
+          import json
+          import shutil
+
+          site = Path("_site")
+          legacy = site / "al-folio-preview"
+          for page in list(site.rglob("*.html")):
+              relative = page.relative_to(site)
+              target = "/" + relative.as_posix().removesuffix("index.html")
+              alias = legacy / relative
+              alias.parent.mkdir(parents=True, exist_ok=True)
+              safe_target = escape(target, quote=True)
+              alias.write_text(
+                  '<!doctype html><html lang="en"><meta charset="utf-8">'
+                  '<meta name="robots" content="noindex">'
+                  f'<meta http-equiv="refresh" content="0;url={safe_target}">'
+                  f'<link rel="canonical" href="{safe_target}">'
+                  '<title>Page moved</title>'
+                  f'<p><a href="{safe_target}">Continue to the updated page</a></p>'
+                  f'<script>location.replace({json.dumps(target)} + location.search + location.hash)</script>'
+                  '</html>',
+                  encoding="utf-8",
+              )
+          shutil.copytree(site / "assets", legacy / "assets")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -932,3 +932,55 @@ body:has(dialog[open]) {
     animation: none !important;
   }
 }
+
+/* Hardware trials share one player, both on the project and in the gallery. */
+.trials {
+  color: var(--hint);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.trial-row,
+.trial-options {
+  display: flex;
+  align-items: center;
+}
+.trial-row {
+  justify-content: space-between;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  color: var(--ink);
+  font-weight: 600;
+}
+.trial-options {
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.trial-options a {
+  min-width: 54px;
+  text-align: center;
+  color: var(--green);
+  background: var(--tint);
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+.trial-options a:hover {
+  text-decoration: underline;
+}
+.trial-options a[aria-current] {
+  color: var(--panel);
+  background: var(--green);
+}
+.trials p {
+  margin: 8px 0 0;
+  line-height: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-wrap: pretty;
+}
+.trial-slot .trials {
+  margin-bottom: 12px;
+}
+@media (max-width: 420px) {
+  .trial-row { font-size: 13px; }
+  .trial-options a { min-width: 48px; padding: 10px 8px; }
+}
